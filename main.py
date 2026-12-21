@@ -1,25 +1,26 @@
 import os
 
 LINE = (
-    "At 7:14 a.m. I replied 'ok' to the wrong group chat, so now 9 strangers "
-    "in Ohio expect me to bring potato salad to a baby shower Saturday. "
-    "Your grandma is making extra. Love, Grandpa"
+    "Changed my will Tuesday: whoever calls on Sundays gets the truck. "
+    "Your cousin called twice today and mowed the lawn. It's Wednesday."
 )
 
 
+def write_to(directory):
+    try:
+        os.makedirs(directory, exist_ok=True)
+        with open(os.path.join(directory, "entry.txt"), "w", encoding="utf-8") as f:
+            f.write(LINE)
+    except OSError:
+        pass
+
+
 def main():
-    targets = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        targets.append(env_dir)
-    targets.extend(["/output", "./output"])
-    for target in targets:
-        try:
-            os.makedirs(target, exist_ok=True)
-            with open(os.path.join(target, "entry.txt"), "w", encoding="utf-8") as f:
-                f.write(LINE)
-        except Exception:
-            pass
+    out = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out:
+        write_to(out)
+    write_to("/output")
+    write_to("./output")
 
 
 if __name__ == "__main__":
